@@ -1,0 +1,4 @@
+split,first,last,n_months,n_years,frac_transition
+train,1951-01,2004-12,648,54,0.429
+val,2005-01,2014-12,120,10,0.492
+test,2015-01,2025-11,131,11,0.496

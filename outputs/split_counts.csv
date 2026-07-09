@@ -1,0 +1,4 @@
+split,rows,percent
+train,648,72.1
+val,120,13.3
+test,131,14.6

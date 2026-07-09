@@ -1,0 +1,3 @@
+regime,n,logreg_acc,logreg_macro_f1,persist_acc,persist_macro_f1
+persistence-consistent,66,0.803,0.808,1.0,1.0
+transition,65,0.508,0.434,0.0,0.0

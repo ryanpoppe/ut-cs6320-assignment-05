@@ -1,0 +1,8 @@
+{
+  "target_n34=t+3": true,
+  "target_oni=t+3": true,
+  "roll3_is_trailing": true,
+  "lag3_is_past": true,
+  "no_forbidden_features": true,
+  "all_passed": true
+}

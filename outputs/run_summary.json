@@ -1,0 +1,21 @@
+{
+  "seed": 6320,
+  "n_train": 648,
+  "n_val": 120,
+  "n_test": 131,
+  "test_persistence_macro_f1": 0.5164502164502164,
+  "logreg_plain_Cstar": 0.03,
+  "logreg_poly_Cstar": 1.0,
+  "gbt_iterations": 99,
+  "walkforward": {
+    "n_folds": 11,
+    "model_macro_f1_mean": 0.527,
+    "model_macro_f1_std": 0.145,
+    "persist_macro_f1_mean": 0.336,
+    "persist_macro_f1_std": 0.094,
+    "mean_model_minus_persist": 0.191,
+    "folds_model_beats_persist": 11
+  },
+  "test_logreg_macro_f1": 0.649,
+  "test_gbt_macro_f1": 0.6
+}

@@ -1,0 +1,189 @@
+### CS6320 A5 run log — 2026-06-18T22:39:05Z
+### python Python 3.10.12, sklearn 1.7.2
+
+===== split_audit.py =====
+=== SPLIT COUNTS ===
+split  rows  percent
+train   648     72.1
+  val   120     13.3
+ test   131     14.6
+
+=== TARGET BALANCE ===
+split  El Nino  La Nina  Neutral  El Nino_frac  La Nina_frac  Neutral_frac
+train      186      162      300         0.287         0.250         0.463
+  val       19       40       61         0.158         0.333         0.508
+ test       40       39       52         0.305         0.298         0.397
+
+=== TIME RANGES ===
+split   first    last  n_months  n_years  frac_transition
+train 1951-01 2004-12       648       54            0.429
+  val 2005-01 2014-12       120       10            0.492
+ test 2015-01 2025-11       131       11            0.496
+
+=== STATE COVERAGE ===
+split  train_states  split_states unseen_states  unseen_row_count
+  val             3             3          none                 0
+ test             3             3          none                 0
+
+=== LEAKAGE RECHECK ===
+{
+  "target_n34=t+3": true,
+  "target_oni=t+3": true,
+  "roll3_is_trailing": true,
+  "lag3_is_past": true,
+  "no_forbidden_features": true,
+  "all_passed": true
+}
+
+===== train_models.py =====
+=== BASELINES (test) ===
+ accuracy  balanced_accuracy  macro_f1  recall_El_Nino  recall_La_Nina  recall_Neutral split       model
+ 0.503817           0.513889  0.516450           0.625        0.512821        0.403846  test persistence
+ 0.442748           0.394872  0.314033           0.300        0.000000        0.884615  test climatology
+
+=== PLAIN LOGREG validation curve over C (C*=0.03) ===
+      C  train_macro_f1  val_macro_f1  train_logloss  val_logloss  train_bal_acc  val_bal_acc
+  0.001           0.507         0.449          0.873        0.918          0.508        0.458
+  0.003           0.700         0.618          0.772        0.840          0.670        0.617
+  0.010           0.706         0.664          0.683        0.781          0.685        0.690
+  0.030           0.709         0.680          0.635        0.768          0.691        0.713
+  0.100           0.718         0.665          0.613        0.784          0.705        0.702
+  0.300           0.714         0.664          0.606        0.799          0.702        0.702
+  1.000           0.720         0.664          0.603        0.809          0.707        0.702
+  3.000           0.722         0.664          0.601        0.814          0.710        0.702
+ 10.000           0.724         0.672          0.599        0.818          0.712        0.708
+ 30.000           0.730         0.672          0.598        0.820          0.719        0.708
+100.000           0.732         0.672          0.598        0.822          0.721        0.708
+300.000           0.733         0.672          0.598        0.823          0.723        0.708
+
+=== LEARNING CURVE (chronological train fraction) ===
+ train_fraction  train_rows  train_macro_f1  val_macro_f1
+           0.20         129           0.787         0.566
+           0.35         226           0.718         0.566
+           0.50         324           0.729         0.627
+           0.65         421           0.723         0.644
+           0.80         518           0.722         0.664
+           0.90         583           0.727         0.687
+           1.00         648           0.709         0.680
+
+=== POLY (degree2) validation curve over C (C*=1.0) ===
+      C  train_macro_f1  val_macro_f1  train_logloss  val_logloss  train_bal_acc  val_bal_acc
+  0.001           0.655         0.595          0.767        0.852          0.625        0.575
+  0.003           0.732         0.645          0.661        0.783          0.704        0.649
+  0.010           0.762         0.640          0.576        0.736          0.741        0.650
+  0.030           0.769         0.641          0.526        0.725          0.751        0.652
+  0.100           0.790         0.653          0.493        0.744          0.776        0.670
+  0.300           0.799         0.656          0.475        0.782          0.789        0.682
+  1.000           0.800         0.663          0.465        0.830          0.791        0.688
+  3.000           0.800         0.645          0.458        0.867          0.792        0.674
+ 10.000           0.797         0.637          0.453        0.899          0.788        0.668
+ 30.000           0.802         0.637          0.450        0.913          0.794        0.668
+100.000           0.806         0.634          0.448        0.927          0.798        0.656
+300.000           0.806         0.627          0.447        0.932          0.798        0.651
+
+=== MODEL METRICS (key splits) ===
+            model split  accuracy  balanced_accuracy  macro_f1  recall_El_Nino  recall_La_Nina  recall_Neutral  log_loss
+     logreg_plain  test     0.656              0.641     0.649           0.725           0.410           0.788     0.700
+logreg_poly_selL2  test     0.588              0.567     0.568           0.650           0.282           0.769     0.973
+              gbt  test     0.618              0.601     0.600           0.725           0.308           0.769     0.737
+      persistence  test     0.504              0.514     0.516           0.625           0.513           0.404       NaN
+      climatology  test     0.443              0.395     0.314           0.300           0.000           0.885       NaN
+
+=== WALK-FORWARD ===
+     fold  train_rows  test_rows  model_macro_f1  model_bal_acc  persist_macro_f1  persist_bal_acc  model_minus_persist_f1
+2005-2006         648         24           0.656          0.686             0.276            0.276                   0.379
+2007-2008         672         24           0.404          0.664             0.242            0.336                   0.162
+2009-2010         696         24           0.776          0.789             0.367            0.367                   0.409
+2011-2012         720         24           0.442          0.594             0.387            0.625                   0.055
+2013-2014         744         24           0.470          0.694             0.388            0.583                   0.082
+2015-2016         768         24           0.559          0.566             0.276            0.308                   0.283
+2017-2018         792         24           0.665          0.687             0.377            0.358                   0.288
+2019-2020         816         24           0.572          0.583             0.522            0.500                   0.050
+2021-2022         840         24           0.387          0.722             0.246            0.389                   0.141
+2023-2024         864         24           0.583          0.875             0.406            0.583                   0.177
+2025-2025         888         11           0.281          0.500             0.208            0.312                   0.072
+
+=== SUMMARY ===
+{
+  "seed": 6320,
+  "n_train": 648,
+  "n_val": 120,
+  "n_test": 131,
+  "test_persistence_macro_f1": 0.5164502164502164,
+  "logreg_plain_Cstar": 0.03,
+  "logreg_poly_Cstar": 1.0,
+  "gbt_iterations": 99,
+  "walkforward": {
+    "n_folds": 11,
+    "model_macro_f1_mean": 0.527,
+    "model_macro_f1_std": 0.145,
+    "persist_macro_f1_mean": 0.336,
+    "persist_macro_f1_std": 0.094,
+    "mean_model_minus_persist": 0.191,
+    "folds_model_beats_persist": 11
+  },
+  "test_logreg_macro_f1": 0.649,
+  "test_gbt_macro_f1": 0.6
+}
+
+===== error_calibration.py =====
+=== CONFUSION (logreg, test) ===
+              pred_El Nino  pred_La Nina  pred_Neutral
+true_El Nino            29             0            11
+true_La Nina             1            16            22
+true_Neutral             7             4            41
+
+=== PER-CLASS: logreg vs persistence ===
+  class       model  support  recall  precision    f1
+El Nino      logreg       40   0.725      0.784 0.753
+La Nina      logreg       39   0.410      0.800 0.542
+Neutral      logreg       52   0.788      0.554 0.651
+El Nino persistence       40   0.625      0.676 0.649
+La Nina persistence       39   0.513      0.488 0.500
+Neutral persistence       52   0.404      0.396 0.400
+
+=== SLICE BY REGIME ===
+                regime  n  logreg_acc  logreg_macro_f1  persist_acc  persist_macro_f1
+persistence-consistent 66       0.803            0.808          1.0               1.0
+            transition 65       0.508            0.434          0.0               0.0
+
+=== SLICE BY DECADE ===
+decade  n  logreg_acc  logreg_macro_f1  persist_acc  persist_macro_f1
+ 2010s 60       0.583            0.533        0.433             0.376
+ 2020s 71       0.718            0.737        0.563             0.568
+
+=== CALIBRATION ===
+{
+  "logreg": {
+    "ece": 0.083,
+    "mean_confidence": 0.647,
+    "accuracy": 0.656,
+    "mean_conf_when_correct": 0.677,
+    "mean_conf_when_wrong": 0.588
+  },
+  "gbt": {
+    "ece": 0.093,
+    "mean_confidence": 0.711,
+    "accuracy": 0.618,
+    "mean_conf_when_correct": 0.762,
+    "mean_conf_when_wrong": 0.63
+  }
+}
+
+=== CONFIDENT MISSES (conf>=0.60): 22 rows ===
+   date state_now true_label predicted_label  confidence
+2016-02   El Nino    Neutral         El Nino    0.801014
+2016-05   El Nino    La Nina         Neutral    0.685571
+2017-09   Neutral    La Nina         Neutral    0.679156
+2015-02   El Nino    El Nino         Neutral    0.673453
+2017-10   Neutral    La Nina         Neutral    0.673275
+2016-06   Neutral    La Nina         Neutral    0.672327
+2020-05   Neutral    La Nina         Neutral    0.669864
+2019-09   Neutral    El Nino         Neutral    0.665744
+2020-06   Neutral    La Nina         Neutral    0.664521
+2023-02   La Nina    El Nino         Neutral    0.656974
+2017-08   Neutral    La Nina         Neutral    0.655633
+2025-09   Neutral    La Nina         Neutral    0.650733
+
+===== make_plots.py =====
+wrote plots: ['calibration_reliability.png', 'confusion_logreg.png', 'intervention_poly_Ccurve.png', 'logreg_learning_curve.png', 'logreg_plain_Ccurve.png', 'per_class_recall.png', 'slice_by_regime.png', 'split_target_balance.png', 'walkforward.png']

@@ -1,0 +1,23 @@
+date,state_now,true_label,predicted_label,confidence,p_El_Nino,p_La_Nina,p_Neutral
+2016-02,El Nino,Neutral,El Nino,0.801,0.801,0.001,0.198
+2016-05,El Nino,La Nina,Neutral,0.686,0.045,0.269,0.686
+2017-09,Neutral,La Nina,Neutral,0.679,0.085,0.236,0.679
+2015-02,El Nino,El Nino,Neutral,0.673,0.273,0.054,0.673
+2017-10,Neutral,La Nina,Neutral,0.673,0.052,0.275,0.673
+2016-06,Neutral,La Nina,Neutral,0.672,0.046,0.281,0.672
+2020-05,Neutral,La Nina,Neutral,0.67,0.069,0.261,0.67
+2019-09,Neutral,El Nino,Neutral,0.666,0.222,0.112,0.666
+2020-06,Neutral,La Nina,Neutral,0.665,0.107,0.228,0.665
+2023-02,La Nina,El Nino,Neutral,0.657,0.152,0.191,0.657
+2017-08,Neutral,La Nina,Neutral,0.656,0.172,0.172,0.656
+2025-09,Neutral,La Nina,Neutral,0.651,0.111,0.238,0.651
+2019-08,Neutral,El Nino,Neutral,0.648,0.212,0.14,0.648
+2021-09,Neutral,La Nina,Neutral,0.647,0.138,0.215,0.647
+2025-08,Neutral,La Nina,Neutral,0.628,0.172,0.2,0.628
+2015-03,Neutral,El Nino,Neutral,0.627,0.341,0.032,0.627
+2019-01,El Nino,El Nino,Neutral,0.627,0.338,0.036,0.627
+2020-07,Neutral,La Nina,Neutral,0.626,0.13,0.244,0.626
+2015-01,El Nino,El Nino,Neutral,0.61,0.35,0.04,0.61
+2017-05,Neutral,Neutral,El Nino,0.607,0.607,0.023,0.37
+2024-02,El Nino,Neutral,El Nino,0.606,0.606,0.006,0.388
+2021-08,Neutral,La Nina,Neutral,0.605,0.183,0.212,0.605

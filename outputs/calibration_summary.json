@@ -1,0 +1,16 @@
+{
+  "logreg": {
+    "ece": 0.083,
+    "mean_confidence": 0.647,
+    "accuracy": 0.656,
+    "mean_conf_when_correct": 0.677,
+    "mean_conf_when_wrong": 0.588
+  },
+  "gbt": {
+    "ece": 0.093,
+    "mean_confidence": 0.711,
+    "accuracy": 0.618,
+    "mean_conf_when_correct": 0.762,
+    "mean_conf_when_wrong": 0.63
+  }
+}

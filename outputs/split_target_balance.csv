@@ -1,0 +1,4 @@
+split,El Nino,La Nina,Neutral,El Nino_frac,La Nina_frac,Neutral_frac
+train,186,162,300,0.287,0.25,0.463
+val,19,40,61,0.158,0.333,0.508
+test,40,39,52,0.305,0.298,0.397
